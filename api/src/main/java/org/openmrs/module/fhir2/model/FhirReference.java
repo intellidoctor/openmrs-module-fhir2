@@ -34,6 +34,12 @@ public class FhirReference extends BaseOpenmrsMetadata {
 	
 	private static final long serialVersionUID = 1L;
 	
+	// Holds patient data, so it belongs to the tenant that made it
+	@org.hibernate.annotations.TenantId
+	@org.hibernate.envers.NotAudited
+	@Column(name = "tenant_id", length = 64, nullable = false, updatable = false)
+	private String tenantId;
+	
 	public FhirReference() {
 		setName("");
 	}
