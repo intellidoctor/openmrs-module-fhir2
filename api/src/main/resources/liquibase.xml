@@ -1172,4 +1172,89 @@
                                  referencedTableName="orders" referencedColumnNames="order_id"/>
     </changeSet>
 
+    <changeSet id="20261212-tenant-id-fhir_task" author="tenancy">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="fhir_task"/>
+            <not><columnExists tableName="fhir_task" columnName="tenant_id"/></not>
+        </preConditions>
+        <comment>Tenant discriminator on fhir_task; existing rows take the tenant of the user who made them</comment>
+        <addColumn tableName="fhir_task">
+            <column name="tenant_id" type="varchar(64)" defaultValue="system">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <createIndex tableName="fhir_task" indexName="fhir_task_tenant_id_idx">
+            <column name="tenant_id"/>
+        </createIndex>
+        <sql>UPDATE fhir_task SET tenant_id = COALESCE((SELECT u.tenant_id FROM users u WHERE u.user_id = fhir_task.creator), 'system')</sql>
+    </changeSet>
+
+    <changeSet id="20261212-tenant-id-fhir_task_input" author="tenancy">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="fhir_task_input"/>
+            <not><columnExists tableName="fhir_task_input" columnName="tenant_id"/></not>
+        </preConditions>
+        <comment>Tenant discriminator on fhir_task_input; existing rows take the tenant of the user who made them</comment>
+        <addColumn tableName="fhir_task_input">
+            <column name="tenant_id" type="varchar(64)" defaultValue="system">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <createIndex tableName="fhir_task_input" indexName="fhir_task_input_tenant_id_idx">
+            <column name="tenant_id"/>
+        </createIndex>
+        <sql>UPDATE fhir_task_input SET tenant_id = COALESCE((SELECT u.tenant_id FROM users u WHERE u.user_id = fhir_task_input.creator), 'system')</sql>
+    </changeSet>
+
+    <changeSet id="20261212-tenant-id-fhir_task_output" author="tenancy">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="fhir_task_output"/>
+            <not><columnExists tableName="fhir_task_output" columnName="tenant_id"/></not>
+        </preConditions>
+        <comment>Tenant discriminator on fhir_task_output; existing rows take the tenant of the user who made them</comment>
+        <addColumn tableName="fhir_task_output">
+            <column name="tenant_id" type="varchar(64)" defaultValue="system">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <createIndex tableName="fhir_task_output" indexName="fhir_task_output_tenant_id_idx">
+            <column name="tenant_id"/>
+        </createIndex>
+        <sql>UPDATE fhir_task_output SET tenant_id = COALESCE((SELECT u.tenant_id FROM users u WHERE u.user_id = fhir_task_output.creator), 'system')</sql>
+    </changeSet>
+
+    <changeSet id="20261212-tenant-id-fhir_reference" author="tenancy">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="fhir_reference"/>
+            <not><columnExists tableName="fhir_reference" columnName="tenant_id"/></not>
+        </preConditions>
+        <comment>Tenant discriminator on fhir_reference; existing rows take the tenant of the user who made them</comment>
+        <addColumn tableName="fhir_reference">
+            <column name="tenant_id" type="varchar(64)" defaultValue="system">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <createIndex tableName="fhir_reference" indexName="fhir_reference_tenant_id_idx">
+            <column name="tenant_id"/>
+        </createIndex>
+        <sql>UPDATE fhir_reference SET tenant_id = COALESCE((SELECT u.tenant_id FROM users u WHERE u.user_id = fhir_reference.creator), 'system')</sql>
+    </changeSet>
+
+    <changeSet id="20261212-tenant-id-fhir_diagnostic_report" author="tenancy">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="fhir_diagnostic_report"/>
+            <not><columnExists tableName="fhir_diagnostic_report" columnName="tenant_id"/></not>
+        </preConditions>
+        <comment>Tenant discriminator on fhir_diagnostic_report; existing rows take the tenant of the user who made them</comment>
+        <addColumn tableName="fhir_diagnostic_report">
+            <column name="tenant_id" type="varchar(64)" defaultValue="system">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <createIndex tableName="fhir_diagnostic_report" indexName="fhir_diagnostic_report_tenant_id_idx">
+            <column name="tenant_id"/>
+        </createIndex>
+        <sql>UPDATE fhir_diagnostic_report SET tenant_id = COALESCE((SELECT u.tenant_id FROM users u WHERE u.user_id = fhir_diagnostic_report.creator), 'system')</sql>
+    </changeSet>
+
 </databaseChangeLog>
